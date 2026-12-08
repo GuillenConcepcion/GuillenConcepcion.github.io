@@ -42,7 +42,7 @@
         <p class="text-slate-400 text-sm">Problema de negocio, arquitectura MLOps y métricas verificadas en producción.</p>
       </div>
       <div class="flex flex-wrap gap-2">
-        <button class="filter-btn active px-3 py-1.5 rounded-full border border-slate-700 text-xs" onclick="filterProjects('all', this)">Todos (7)</button>
+        <button class="filter-btn active px-3 py-1.5 rounded-full border border-slate-700 text-xs" onclick="filterProjects('all', this)">Todos (8)</button>
         <button class="filter-btn px-3 py-1.5 rounded-full border border-slate-700 text-xs text-slate-300" onclick="filterProjects('causal', this)">Causal AI &amp; Pricing</button>
         <button class="filter-btn px-3 py-1.5 rounded-full border border-slate-700 text-xs text-slate-300" onclick="filterProjects('mlops', this)">MLOps &amp; Fraud</button>
         <button class="filter-btn px-3 py-1.5 rounded-full border border-slate-700 text-xs text-slate-300" onclick="filterProjects('data-eng', this)">Data Engineering &amp; Streaming</button>
@@ -199,6 +199,27 @@
           </div>
           <div class="flex flex-wrap gap-3 pt-3 border-t border-slate-800">
             <a href="https://github.com/GuillenConcepcion/telco-churn-intelligence" target="_blank" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold">Código GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 8: BIKE DATA LAKEHOUSE DELTA -->
+      <article class="project-card glass rounded-2xl overflow-hidden flex flex-col" data-tags="data-eng mlops">
+        <img src="assets/bike_banner.png" alt="Enterprise Bike Data Lakehouse Banner" class="w-full h-48 object-cover border-b border-slate-800" />
+        <div class="p-6 flex-1 flex flex-col">
+          <div class="flex flex-wrap gap-2 mb-3">
+            <span class="px-2.5 py-0.5 rounded-full text-xs bg-sky-500/20 text-sky-300 border border-sky-500/40">Delta Lake + Spark</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs bg-teal-500/20 text-teal-300 border border-teal-500/40">Medallion 4 Capas</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">ROC-AUC = 0.9998</span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">Enterprise Bike Data Lakehouse (Delta &amp; Medallion)</h3>
+          <div class="text-sm text-slate-300 space-y-2 mb-4 flex-1">
+            <p><strong class="text-teal-300">Problema:</strong> Fuentes heterogéneas de CRM y ERP sin gobernanza generan duplicados, claves rotas y métricas comerciales inconsistentes.</p>
+            <p><strong class="text-sky-300">Arquitectura:</strong> Extended Medallion (Bronze → Silver → Gold Kimball SCD2 con <code>xxhash64</code> → Platinum RFMV/ABC) en Delta Lake / Unity Catalog + MLflow + Streamlit.</p>
+            <p><strong class="text-amber-300">Impacto:</strong> Customer 360° &amp; Product 360° listos para negocio, modelo de propensión (<code>ROC-AUC = 0.9998</code>, <code>F1 = 0.9959</code>) y contratos <code>Pytest</code>.</p>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-3 border-t border-slate-800">
+            <a href="https://github.com/GuillenConcepcion/bike-data-lakehouse-delta" target="_blank" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold">Código GitHub</a>
           </div>
         </div>
       </article>
