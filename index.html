@@ -42,11 +42,11 @@
         <p class="text-slate-400 text-sm">Problema de negocio, arquitectura MLOps y métricas verificadas en producción.</p>
       </div>
       <div class="flex flex-wrap gap-2">
-        <button class="filter-btn active px-3 py-1.5 rounded-full border border-slate-700 text-xs" onclick="filterProjects('all', this)">Todos (2)</button>
+        <button class="filter-btn active px-3 py-1.5 rounded-full border border-slate-700 text-xs" onclick="filterProjects('all', this)">Todos (6)</button>
         <button class="filter-btn px-3 py-1.5 rounded-full border border-slate-700 text-xs text-slate-300" onclick="filterProjects('causal', this)">Causal AI &amp; Pricing</button>
-        <button class="filter-btn px-3 py-1.5 rounded-full border border-slate-700 text-xs text-slate-300" onclick="filterProjects('data-eng', this)">Data Engineering &amp; Lakehouse</button>
-        <button class="filter-btn px-3 py-1.5 rounded-full border border-slate-700 text-xs text-slate-300" onclick="filterProjects('mlops', this)">MLOps &amp; FastAPI</button>
-        <button class="filter-btn px-3 py-1.5 rounded-full border border-slate-700 text-xs text-slate-300" onclick="filterProjects('nlp', this)">NLP Privado</button>
+        <button class="filter-btn px-3 py-1.5 rounded-full border border-slate-700 text-xs text-slate-300" onclick="filterProjects('mlops', this)">MLOps &amp; Fraud</button>
+        <button class="filter-btn px-3 py-1.5 rounded-full border border-slate-700 text-xs text-slate-300" onclick="filterProjects('data-eng', this)">Data Engineering &amp; Streaming</button>
+        <button class="filter-btn px-3 py-1.5 rounded-full border border-slate-700 text-xs text-slate-300" onclick="filterProjects('agents', this)">AI Agents &amp; OR</button>
       </div>
     </div>
 
@@ -92,6 +92,92 @@
           <div class="flex flex-wrap gap-3 pt-3 border-t border-slate-800">
             <a href="https://github.com/GuillenConcepcion/nyc-uber-lakehouse-conformal-dsa" target="_blank" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold">Código GitHub</a>
             <a href="#sim-nyc" class="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-semibold">Probar Simulador ↓</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 3: REAL-TIME FRAUD FEATURE STORE -->
+      <article class="project-card glass rounded-2xl overflow-hidden flex flex-col" data-tags="mlops data-eng">
+        <img src="assets/fraud_banner.png" alt="Real-Time Fraud Feature Store Banner" class="w-full h-48 object-cover border-b border-slate-800" />
+        <div class="p-6 flex-1 flex flex-col">
+          <div class="flex flex-wrap gap-2 mb-3">
+            <span class="px-2.5 py-0.5 rounded-full text-xs bg-amber-500/20 text-amber-300 border border-amber-500/40">0.068 ms p50 (90.2x)</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs bg-violet-500/20 text-violet-300 border border-violet-500/40">ROC-AUC = 0.9680</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs bg-teal-500/20 text-teal-300 border border-teal-500/40">0.0% Skew</span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">Real-Time Fraud Feature Store (Feast + PAVA)</h3>
+          <div class="text-sm text-slate-300 space-y-2 mb-4 flex-1">
+            <p><strong class="text-teal-300">Problema:</strong> El fraude de pagos falla por fuga temporal en entrenamiento, <em>training-serving skew</em> y consultas SQL lentas (&gt; 200 ms) bajo tráfico pico.</p>
+            <p><strong class="text-sky-300">Arquitectura:</strong> Feast <em>Point-in-Time ASOF Joins</em> + Materialización Online (SQLite WAL / Redis) + Streaming Push (&lt; 1 ms) + Calibración Isotónica (PAVA) y Triaje de 3 Vías.</p>
+            <p><strong class="text-amber-300">Impacto:</strong> Latencia online de <strong>0.068 ms</strong> (<strong>90.2x</strong> más rápida), <strong>PR-AUC = 0.8461</strong>, precisión <strong>94.59%</strong> y <code>4/4 Pytest E2E</code> con portabilidad Laptop ↔ Cloud.</p>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-3 border-t border-slate-800">
+            <a href="https://github.com/GuillenConcepcion/fraud-feature-store" target="_blank" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold">Código GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 4: STREAMING FLINK & KINESIS -->
+      <article class="project-card glass rounded-2xl overflow-hidden flex flex-col" data-tags="data-eng mlops">
+        <img src="assets/flink_banner.png" alt="Apache Flink & AWS Kinesis Pipeline" class="w-full h-48 object-cover border-b border-slate-800" />
+        <div class="p-6 flex-1 flex flex-col">
+          <div class="flex flex-wrap gap-2 mb-3">
+            <span class="px-2.5 py-0.5 rounded-full text-xs bg-rose-500/20 text-rose-300 border border-rose-500/40">Apache Flink 1.18</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs bg-amber-500/20 text-amber-300 border border-amber-500/40">AWS Kinesis + S3 Parquet</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs bg-sky-500/20 text-sky-300 border border-sky-500/40">Exactly-Once</span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">Real-Time Streaming Pipeline: Flink &amp; AWS Kinesis</h3>
+          <div class="text-sm text-slate-300 space-y-2 mb-4 flex-1">
+            <p><strong class="text-teal-300">Problema:</strong> Sistemas IIoT en tiempo real sufren <em>backpressure</em> por alertas síncronas y tormentas de notificaciones duplicadas tras reinicios.</p>
+            <p><strong class="text-sky-300">Arquitectura:</strong> Telemetría en AWS Kinesis → Ventanas CEP en Apache Flink 1.18 (Java 17) → Commits Parquet en S3 + Glue/Athena + Alertas idempotentes SQS FIFO (SHA-256 + DynamoDB TTL).</p>
+            <p><strong class="text-amber-300">Impacto:</strong> Eliminación de <em>backpressure</em> y duplicados en replay, analítica serverless y visualización interactiva de arquitectura en vivo.</p>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-3 border-t border-slate-800">
+            <a href="https://github.com/GuillenConcepcion/streaming-flink-kinesis-pipeline" target="_blank" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold">Código GitHub</a>
+            <a href="https://guillenconcepcion.github.io/streaming-flink-kinesis-pipeline/" target="_blank" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">Live Visualizer ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 5: THREE-TIER AI AGENT OVERSIGHT -->
+      <article class="project-card glass rounded-2xl overflow-hidden flex flex-col" data-tags="agents mlops">
+        <img src="assets/oversight_banner.jpg" alt="Three-Tier AI Agent Oversight" class="w-full h-48 object-cover border-b border-slate-800" />
+        <div class="p-6 flex-1 flex flex-col">
+          <div class="flex flex-wrap gap-2 mb-3">
+            <span class="px-2.5 py-0.5 rounded-full text-xs bg-teal-500/20 text-teal-300 border border-teal-500/40">Hexagonal Architecture</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs bg-sky-500/20 text-sky-300 border border-sky-500/40">WORM SHA-256</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">12/12 Pytest</span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">Three-Tier AI Agent Oversight Architecture</h3>
+          <div class="text-sm text-slate-300 space-y-2 mb-4 flex-1">
+            <p><strong class="text-teal-300">Problema:</strong> Escalar agentes IA en producción colapsa la supervisión humana por fatiga de alertas, métricas auto-reportadas engañosas y riesgo de inyección.</p>
+            <p><strong class="text-sky-300">Arquitectura:</strong> Supervisión Out-of-Band de 3 Niveles bajo Arquitectura Hexagonal + Ledger inmutable SQLite WORM (cadena SHA-256) + <em>Behavioral Circuit Breaker</em> + Quórum <em>Four-Eyes</em>.</p>
+            <p><strong class="text-amber-300">Impacto:</strong> Gobernanza auditable para flotas de agentes con <code>12/12 Pytest</code> (97%+ cobertura), FastAPI + Prometheus y Streamlit cockpit.</p>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-3 border-t border-slate-800">
+            <a href="https://github.com/GuillenConcepcion/ai_agent_oversight_three_tier" target="_blank" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold">Código GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 6: SMART FIELD OPERATIONS TRSP -->
+      <article class="project-card glass rounded-2xl overflow-hidden flex flex-col" data-tags="agents mlops">
+        <img src="assets/trsp_banner.png" alt="Smart Field Operations TRSP" class="w-full h-48 object-cover border-b border-slate-800" />
+        <div class="p-6 flex-1 flex flex-col">
+          <div class="flex flex-wrap gap-2 mb-3">
+            <span class="px-2.5 py-0.5 rounded-full text-xs bg-amber-500/20 text-amber-300 border border-amber-500/40">Google OR-Tools v9.15</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs bg-sky-500/20 text-sky-300 border border-sky-500/40">VRPTW / TRSP</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs bg-teal-500/20 text-teal-300 border border-teal-500/40">Santo Domingo &amp; Madrid</span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">Smart Field Operations: TRSP / VRPTW Optimizer</h3>
+          <div class="text-sm text-slate-300 space-y-2 mb-4 flex-1">
+            <p><strong class="text-teal-300">Problema:</strong> Despacho manual de cuadrillas técnicas multi-habilidad incumple SLAs y dispara costos de combustible y kilómetros improductivos.</p>
+            <p><strong class="text-sky-300">Arquitectura:</strong> Formulación matemática NP-Hard en Google OR-Tools v9.15 (ventanas temporales, habilidades e inventario) + FastAPI + Torre de Control Streamlit/Folium + Docker.</p>
+            <p><strong class="text-amber-300">Impacto:</strong> Optimización prescriptiva multi-región (Santo Domingo y Madrid) con cuadro financiero ESG y despliegue vivo en Hugging Face Spaces.</p>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-3 border-t border-slate-800">
+            <a href="https://github.com/GuillenConcepcion/smart-field-operations-trsp" target="_blank" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold">Código GitHub</a>
+            <a href="https://huggingface.co/spaces/GuillenConcepcion/smart_field_operations_trsp" target="_blank" class="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-semibold">HF Space ↗</a>
           </div>
         </div>
       </article>
